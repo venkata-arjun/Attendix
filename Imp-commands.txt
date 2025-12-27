@@ -1,0 +1,27 @@
+Login as admin
+==========
+Run this in CMD
+curl -X POST http://localhost:5000/api/auth/login ^
+-H "Content-Type: application/json" ^
+-d "{\"email\":\"admin@campus.com\",\"password\":\"admin123\"}"
+we get admin token.
+
+db.users.insertOne({
+  name: "Main Admin",
+  email: "admin@campus.com",
+  password: "$2b$10$iUkOEWSgCmNrvk3SYb6h0ulSUQxgqWM/fadXf9ZYBjklwj1/sRjGu",
+  role: "admin"
+})
+
+admin123, $2b$10$iUkOEWSgCmNrvk3SYb6h0ulSUQxgqWM/fadXf9ZYBjklwj1/sRjGu
+
+admin JWT_token : 
+Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTRiN2ZhNGI5M2RiNDRiMTMxZTI2MjEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjY1NjY4MjAsImV4cCI6MTc2NjY1MzIyMH0.kPesVwIpbpjVFipcjQeL0ItLE7N4eo9U_Ph20JNRJI8
+
+Faculty:
+{
+  "name": "Dr. Ravi",
+  "email": "ravi@campus.com",
+  "password": "faculty123",
+  "branch": "CSE"
+}
